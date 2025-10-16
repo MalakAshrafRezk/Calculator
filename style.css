@@ -1,0 +1,118 @@
+:root {
+    --clr-black: #000000;
+    --clr-calculator-body: #2c3e50;
+    --clr-display: #1e2a38;
+    --clr-text: #ecf0f1;
+    --clr-btn-base: #34495e;
+    --clr-btn-hover: #496078;
+    --clr-btn-active: #55708c;
+    --clr-op-func: #7f8c8d;
+    --clr-op-arith: #f39c12;
+    --clr-op-equals: #2ecc71;
+    --shadow-depth: 4px;
+}
+
+body {
+    background-color: var(--clr-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+.calculator {
+    background-color: var(--clr-calculator-body);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.display {
+    background-color: var(--clr-display);
+    color: var(--clr-text);
+    font-size: 2.2em;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    height: 60px;
+    text-align: right;
+    line-height: 40px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.buttons button {
+    background-color: var(--clr-btn-base);
+    color: var(--clr-text);
+    border: none;
+    height: 45px;
+    font-size: 1.3em;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.15s ease-out, transform 0.08s ease, box-shadow 0.08s ease;
+    box-shadow: 0 var(--shadow-depth) 0 var(--clr-calculator-body), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.buttons button:hover {
+    background-color: var(--clr-btn-hover);
+}
+
+.buttons button:active {
+    background-color: var(--clr-btn-active); 
+    transform: translateY(var(--shadow-depth));
+    box-shadow: 0 0 0 var(--clr-calculator-body),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15); 
+}
+
+.buttons button:nth-child(1),
+.buttons button:nth-child(2),
+.buttons button:nth-child(3) {
+    background-color: var(--clr-op-func);
+    box-shadow: 0 var(--shadow-depth) 0 #6c7a7d, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.buttons button:nth-child(1):hover,
+.buttons button:nth-child(2):hover,
+.buttons button:nth-child(3):hover {
+    background-color: #95a5a6;
+}
+
+.buttons button:nth-child(4),
+.buttons button:nth-child(8),
+.buttons button:nth-child(12),
+.buttons button:nth-child(16) {
+    background-color: var(--clr-op-arith);
+    box-shadow: 0 var(--shadow-depth) 0 #d98a0b, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.buttons button:nth-child(4):hover,
+.buttons button:nth-child(8):hover,
+.buttons button:nth-child(12):hover,
+.buttons button:nth-child(16):hover {
+    background-color: #f7b049;
+}
+
+.buttons button:nth-child(17) {
+    grid-column: span 2;
+}
+
+#equal {
+    background-color: var(--clr-op-equals);
+    box-shadow: 0 var(--shadow-depth) 0 #27ae60, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+#equal:hover {
+    background-color: #58d68d;
+}
